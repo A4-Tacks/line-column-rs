@@ -9,23 +9,8 @@ env:
   CARGO_TERM_COLOR: always
 
 jobs:
-  build-linux:
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        include:
-          - features: --all-features
-          - features: --no-default-features
-          - features: --features=''
-          - features: --features=span
-          - features: --features=sync
-          - features: --features=span,sync
-    steps:
-      - uses: actions/checkout@v4
-      - run: cargo doc    ${{ matrix.features }}
-      - run: cargo test   ${{ matrix.features }} --no-fail-fast
-      - run: cargo clippy ${{ matrix.features }} -- -D warnings
-      - run: rm -v Cargo.lock
-      - run: cargo doc    ${{ matrix.features }}
-      - run: cargo test   ${{ matrix.features }} --no-fail-fast
-      - run: cargo clippy ${{ matrix.features }} -- -D warnings
+  ci:
+    uses: A4-Tacks/mini-rs-lib-ci/.github/workflows/ci.yml@main
+    with:
+      features_comb: span,sync
+      msrv: true
